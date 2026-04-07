@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0f;
+  --card-bg: rgba(20, 20, 30, 0.6);
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --cyan: #22d3ee;
+  --emerald: #34d399;
+  --rose: #f43f5e;
+  --amber: #fbbf24;
+  --violet: #8b5cf6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-feature-settings: "tnum";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+/* Glass card */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Hover lift */
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(34, 211, 238, 0.12);
+}
+
+/* Nav tab */
+.nav-tab {
+  position: relative;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s;
+  white-space: nowrap;
+  user-select: none;
+}
+.nav-tab:hover { color: #ffffff; }
+.nav-tab.active {
+  color: #ffffff;
+}
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cyan);
+  border-radius: 1px;
+}
+
+/* Checkbox */
+.habit-checkbox {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #4b5563;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+.habit-checkbox.checked {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  animation: checkPop 0.2s ease;
+}
+@keyframes checkPop {
+  0%   { transform: scale(0.75); }
+  60%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* Count-up */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-anim { animation: countUp 0.5s ease both; }
+
+/* Progress ring */
+.progress-ring-circle {
+  transition: stroke-dashoffset 1s ease-out;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+/* Bar animation */
+.bar-fill {
+  transition: width 0.8s ease-out;
+}
+
+/* Glow text */
+.glow-cyan { text-shadow: 0 0 12px rgba(34,211,238,0.6); }
+
+/* Line chart glow */
+.recharts-line .recharts-line-curve {
+  filter: drop-shadow(0 0 4px rgba(34,211,238,0.5));
+}
+
+/* --- MOBILE RESPONSIVENESS (< 768px) --- */
+@media (max-width: 768px) {
+  /* Reduce excessive padding inside cards on mobile */
+  .glass-card {
+    padding: 16px !important;
+  }
+  
+  /* Make main layout wrapper paddings tighter */
+  .mobile-reduce-pad {
+    padding: 12px !important;
+  }
+  
+  /* Header flex adjustments - wrap if too narrow */
+  .header-flex {
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+  
+  /* Hide specific utility text to make room */
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  /* Tables / Grids: force a horizontal scroll wrapper */
+  .table-responsive-wrapper {
+    overflow-x: auto;
+    width: 100%;
+    /* smooth scrolling on iOS */
+    -webkit-overflow-scrolling: touch; 
+  }
+  
+  /* Ensure flex components split to column */
+  .flex-col-on-mobile {
+    flex-direction: column !important;
+  }
+  
+  /* Nav tabs container */
+  .nav-tabs-wrapper {
+    overflow-x: auto;
+    justify-content: flex-start !important;
+    padding-bottom: 2px; /* For the active cyan line */
+  }
+  .nav-tab {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+  
+  /* Shrink habit checkboxes logic */
+  .habit-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+  }
+}
+
