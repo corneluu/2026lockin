@@ -1,10 +1,10 @@
 /* ============================================================
    DISCORD LOGGER — Quiet Progress
    Sends a rich embed to Discord for every user action.
-   Webhook URL is read from .env → VITE_DISCORD_LOG_WEBHOOK
+   The laptop receives the log and posts it; no webhook here, this is public.
    ============================================================ */
 
-const WEBHOOK_URL = import.meta.env.VITE_DISCORD_LOG_WEBHOOK;
+const LOG_URL = 'https://cornel.goat-tench.ts.net/log/2026lockin/activitate';
 
 // ── Color palette (decimal) ─────────────────────────────────
 const COLORS = {
@@ -23,7 +23,7 @@ const COLORS = {
 // ── Internal fire-and-forget sender ────────────────────────
 async function send(embed) {
   try {
-    await fetch(WEBHOOK_URL, {
+    await fetch(LOG_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ embeds: [embed] }),
